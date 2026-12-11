@@ -1,0 +1,33 @@
+name: patch-skill
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: ${{ !contains(github.event.head_commit.message, 'skill-import') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply patch
+        run: |
+          python3 - <<'PY'
+          import base64
+          p = 'scripts/jy_wrapper.py'
+          s = open(p, encoding='utf-8').read()
+          old = '        else:\n            # Windows 本地导出\n'
+          new = base64.b64decode('ICAgICAgICBlbHNlOgogICAgICAgICAgICAjIFdpbmRvd3Mg5pys5Zyw5a+85Ye677ya6LCD55SoIHB5SmlhbllpbmdEcmFmdCDnmoQgSmlhbnlpbmdDb250cm9sbGVyCiAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgIGZyb20gYXV0b19leHBvcnRlciBpbXBvcnQgYXV0b19leHBvcnQKICAgICAgICAgICAgZXhjZXB0IEltcG9ydEVycm9yOiAgIyDku6Ugc2NyaXB0cyDljIXlvaLlvI/lr7zlhaXml7YKICAgICAgICAgICAgICAgIGZyb20gc2NyaXB0cy5hdXRvX2V4cG9ydGVyIGltcG9ydCBhdXRvX2V4cG9ydAoKICAgICAgICAgICAgcHJpbnQoZiLwn46sIOato+WcqOWvvOWHuu+8iFdpbmRvd3Mg5pys5Zyw77yJ77yae3NlbGYubmFtZX0gLT4ge291dHB1dF9wYXRofSIpCiAgICAgICAgICAgIGNvZGUsIHJlc3VsdCA9IGF1dG9fZXhwb3J0KAogICAgICAgICAgICAgICAgc2VsZi5uYW1lLCBvdXRwdXRfcGF0aCwgcmVzb2x1dGlvbj1yZXNvbHV0aW9uLCBmcmFtZXJhdGU9ZnBzCiAgICAgICAgICAgICkKICAgICAgICAgICAgaWYgY29kZSA9PSAwOgogICAgICAgICAgICAgICAgcHJpbnQoZiLinIUg5a+85Ye65a6M5oiQOiB7b3V0cHV0X3BhdGh9IikKICAgICAgICAgICAgICAgIHJldHVybiB7InN0YXR1cyI6ICJzdWNjZXNzIiwgIm91dHB1dCI6IG91dHB1dF9wYXRofQogICAgICAgICAgICBlcnIgPSAocmVzdWx0IG9yIHt9KS5nZXQoImVycm9yIikgb3IgKHJlc3VsdCBvciB7fSkuZ2V0KCJtZXNzYWdlIikgb3IgIuWvvOWHuuWksei0pSIKICAgICAgICAgICAgcHJpbnQoZiLinYwg5a+85Ye65aSx6LSlOiB7ZXJyfSIpCiAgICAgICAgICAgIHJldHVybiB7InN0YXR1cyI6ICJmYWlsZWQiLCAiZXJyb3IiOiBlcnIsICJkZXRhaWwiOiByZXN1bHR9Cg==').decode('utf-8')
+          if new.split('\n')[1] in s:
+              print('already applied')
+          else:
+              assert old in s, 'anchor missing'
+              s = s.replace(old, new, 1)
+              open(p, 'w', encoding='utf-8', newline='\n').write(s)
+              print('patched')
+          PY
+          git config user.name doubao-sync
+          git config user.email doubao-sync@users.noreply.github.com
+          git add -A
+          git commit -m "fix: implement Windows local export branch (skill-import)" || echo "no changes"
+          git push
