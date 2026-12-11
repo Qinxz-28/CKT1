@@ -184,7 +184,22 @@ class JyProject(JyProjectBase, MediaOpsMixin, TextOpsMixin, VfxOpsMixin, Mocking
                     "hint": "需要配置 remote_host 指向 Windows Export Agent"
                 }
         else:
-            # Windows 本地导出
+            # Windows 本地导出：调用 pyJianYingDraft 的 JianyingController
+            try:
+                from auto_exporter import auto_export
+            except ImportError:  # 以 scripts 包形式导入时
+                from scripts.auto_exporter import auto_export
+
+            print(f"🎬 正在导出（Windows 本地）：{self.name} -> {output_path}")
+            code, result = auto_export(
+                self.name, output_path, resolution=resolution, framerate=fps
+            )
+            if code == 0:
+                print(f"✅ 导出完成: {output_path}")
+                return {"status": "success", "output": output_path}
+            err = (result or {}).get("error") or (result or {}).get("message") or "导出失败"
+            print(f"❌ 导出失败: {err}")
+            return {"status": "failed", "error": err, "detail": result}
 
     @staticmethod
     def get_screen_recorder(output_dir: str = None):
