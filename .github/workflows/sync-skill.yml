@@ -1,0 +1,23 @@
+name: sync-skill
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: ${{ !contains(github.event.head_commit.message, 'skill-import') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import upstream jianying-editor-skill
+        run: |
+          set -e
+          git clone --depth 1 https://github.com/isYangs/jianying-editor-skill.git /tmp/src
+          rm -rf /tmp/src/.git
+          cp -a /tmp/src/. .
+          git config user.name "doubao-sync"
+          git config user.email "doubao-sync@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: import jianying-editor-skill v1.5.0 (skill-import)" || echo "no changes"
+          git push
