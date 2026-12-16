@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Runtime artefacts
+*.log
+*.log.[0-9]*
+src/solidworks_mcp/solidworks_mcp.json
+src/solidworks_mcp/*.log
+
+# Reference material, not part of the package
+reference-projects/
+
+# Browser-automation scratch output (Playwright MCP)
+.playwright-mcp/
+# Live benchmark recordings (machine-specific)
+benchmarks/results/
+
+# Local secrets (live-testing credentials)
+.env*
