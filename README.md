@@ -92,3 +92,46 @@ solidworks-cad/
 
 - [SKILL.md](solidworks-cad/SKILL.md) - AI 说明书
 - [操作参考目录](solidworks-cad/references) - 各 op 字段说明
+
+---
+
+# copilot-zh-pack
+
+**GitHub Copilot 桌面版一键汉化包（Windows，离线自包含）。** 通过第三方汉化启动器 + 外挂翻译字典，在不修改官方程序本体的前提下，把 Copilot 桌面端的菜单、按钮、提示等界面文案翻译成简体中文。
+
+## 功能特性
+
+- **自动检测** Copilot 主程序 `github.exe`，支持多安装选择与手动指定路径
+- **一键部署** 启动器、外挂字典、配置与遗漏巡检脚本到 `%LOCALAPPDATA%\GitHubCopilotChinese`
+- **双语快捷方式**：「汉化」启动加载字典，「原版」直接启动官方程序
+- **外挂字典热换**：`zh-CN.js` 放在启动器目录即优先于内嵌字典，补词条无需重新编译
+- **可卸载还原**：卸载只删启动器、字典与快捷方式，不动官方安装文件
+- **离线可用**：无需 .NET SDK、无需联网（启动器与字典均在包内）
+
+## 目录结构
+
+```
+copilot-zh-pack/
+├─ 一键汉化.bat              # 双击入口，自动绕过执行策略
+├─ Install-CopilotZh.ps1     # 主脚本：安装 / 状态 / 卸载
+├─ README.md                  # 使用说明与参数表
+├─ 用途说明.md                # 用途、功能清单与工作原理
+└─ payload/
+   ├─ GitHubCopilotChinese.exe  # 汉化启动器（社区第三方）
+   ├─ zh-CN.js                 # 外挂翻译字典（2106 词条）
+   ├─ audit-ui.mjs             # 审计界面脚本
+   └─ run-audit.ps1            # 遗漏文案巡检脚本
+```
+
+## 运行方式
+
+- 安装：解压后双击 `一键汉化.bat`，或 `powershell -ExecutionPolicy Bypass -File .\Install-CopilotZh.ps1`
+- 查看状态：`-Action Status`；卸载：`-Action Uninstall`
+- 自定义目录：`-InstallDir "D:\CopilotZh"`；指定主程序：`-AppPath "D:\GitHub\GitHub Copilot\github.exe"`
+
+## 备注
+
+- 启动器为社区第三方程序、未做代码签名，SmartScreen 可能提示，确认来源可信后选择「仍要运行」。
+- Copilot 升级后若字典被覆盖，把 `payload/zh-CN.js` 重新拷回安装目录即可恢复。
+- 遇新界面残留英文，把文案补进 `payload/zh-CN.js` 后重跑安装脚本。
+
