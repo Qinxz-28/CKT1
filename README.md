@@ -40,4 +40,55 @@ cd <workspace>/skills && git clone https://github.com/isYangs/jianying-editor-sk
 - [GitHub](https://github.com/isYangs/jianying-editor-skill)
 - [SKILL.md](SKILL.md) - AI 说明书
 
+---
 
+# solidworks-cad
+
+**SolidWorks CAD 自动化建模 Skill。** 通过自然语言或 YAML 计划驱动 AI，在本机 SolidWorks（2018–2027）中完成零件建模、装配配合、焊件框架、工程图发布、可制造性审查与质量校验，配合 `solidworks` MCP 服务使用。
+
+## 功能覆盖
+
+- **零件设计** - 草图、拉伸/旋转/扫描/放样、孔向导、阵列、圆角/倒角、抽壳、材质、配置、钣金、曲线、曲面
+- **装配集成** - 基准件固定、其余件配合（同心、重合、距离、角度、齿轮/凸轮/槽等机械配合）、Toolbox 标准件、爆炸视图
+- **焊件框架** - 方管/圆管/角钢/槽钢沿 3D 草图路径生成，角接/对接、端头盖、加强筋、焊缝、焊件切割清单
+- **工程图发布** - 图幅与格式、视图、模型尺寸、中心线、孔标注、注释、BOM/孔表/修订表/切割清单，导出 PDF/DXF/STEP
+- **制造审查（DFM）** - 只读批量取证，给出证据、工艺影响、严重程度与改进建议
+- **质量校验** - 重建检查、体积/特征核对、版本间几何与质量比对，输出通过/不通过/未校验结论
+- **环境管理** - 服务健康检测、内存与打开文档管理、插件加载、宏运行、单位设置
+
+## 目录结构
+
+```
+solidworks-cad/
+├── SKILL.md                  # 统一技能定义（工作流、分领域规则、路由顺序）
+└── references/                # 各操作组的字段与参数参考
+    ├── part-ops.md           # 实体零件特征
+    ├── assembly-ops.md       # 装配配合与标准件
+    ├── drawing-ops.md        # 工程图视图、标注与表格
+    ├── hole-ops.md           # 孔向导与高级孔
+    ├── weldment-ops.md       # 焊件结构件、修剪、端盖、加强筋、焊缝
+    ├── sheet-metal-ops.md    # 钣金法兰、折边、平板
+    ├── surface-ops.md        # 曲面与加厚
+    ├── curve-ops.md          # 曲线（螺旋线、分割线、组合路径）
+    ├── reference-ops.md     # 基准面/轴/点/坐标系、3D 草图
+    ├── selectors.md          # 面/边选择器与草图实体
+    └── output-ops.md         # 属性、保存、导出、渲染、场景、贴图、宏、插件
+```
+
+## 运行方式
+
+1. 先在本机安装并注册 `solidworks` MCP 服务（依赖 Python 3.10+、pywin32、已安装的 SolidWorks）。
+2. 将 `solidworks-cad/` 目录放入 AI Agent 的技能目录。
+3. 用自然语言描述需求，或编写 YAML 计划（单文档计划 / 多文档项目），由 `execute_cad_plan` 一次性执行；读取与对比类操作通过 `run_batch` 批量完成。
+
+## 适用场景
+
+- 新建或修改 SolidWorks 零件、装配体、焊件、工程图
+- 按尺寸参数生成安装板、支架、轴类、框架等零件并导出 STEP/STL
+- 装配配合检查、标准件调用、工程图出图与表格导出
+- 出图前的可制造性审查和模型质量比对
+
+## 相关链接
+
+- [SKILL.md](solidworks-cad/SKILL.md) - AI 说明书
+- [操作参考目录](solidworks-cad/references) - 各 op 字段说明
